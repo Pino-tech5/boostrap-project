@@ -1,0 +1,40 @@
+.hero{
+    display: flex;
+    justify-content: center;
+    align-items: center ;
+    height: 100vh;
+    background: url("assets/Bresil.jpeg") ;
+    background-repeat: no-repeat;
+    background-size: cover;
+    text-align: center;
+
+}
+
+.navbar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.apropos{
+     display: contents;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h2{
+    text-align: center;
+}
+
+.liste1{
+    display: flex;
+    align-items: center;
+    align-content: center;
+    justify-content: space-around;
+    
+}
+
+.test{
+    width: 100%;
+}
