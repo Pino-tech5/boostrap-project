@@ -1,0 +1,37 @@
+Algorithme AnalysePhrase
+Début
+    longueur ← 0
+    nb_mots ← 0
+    nb_voyelles ← 0
+    caractère_précédent ← ' '
+    
+    Afficher "Entrez une phrase terminée par un point : "
+    
+    Répéter
+        Lire caractère
+        longueur ← longueur + 1
+        
+        Si (caractère = 'a' OU caractère = 'e' OU caractère = 'i' OU caractère = 'o' OU caractère = 'u' OU
+            caractère = 'A' OU caractère = 'E' OU caractère = 'I' OU caractère = 'O' OU caractère = 'U') Alors
+            nb_voyelles ← nb_voyelles + 1
+        Fin Si
+        
+        Si longueur = 1 Alors
+            Si caractère ≠ ' ' ET caractère ≠ '.' Alors
+                nb_mots ← 1
+            Fin Si
+        Sinon
+            Si caractère ≠ ' ' ET caractère ≠ '.' ET caractère_précédent = ' ' Alors
+                nb_mots ← nb_mots + 1
+            Fin Si
+        Fin Si
+        
+        caractère_précédent ← caractère
+    Jusqu'à caractère = '.'
+    
+    longueur_phrase ← longueur - 1
+    
+    Afficher "Longueur de la phrase (sans le point) : ", longueur_phrase
+    Afficher "Nombre de mots : ", nb_mots
+    Afficher "Nombre de voyelles : ", nb_voyelles
+Fin
