@@ -1,0 +1,130 @@
+Algorithme SommeElementsDistincts
+Début
+    tab1 : TABLEAU_DE ENTIER[4] := [3, 1, 7, 9]
+    tab2 : TABLEAU_DE ENTIER[5] := [2, 4, 1, 9, 3]
+    somme : ENTIER := 0
+
+    POUR i DE 0 À tab1.taille - 1 FAIRE
+        present := FAUX
+        POUR j DE 0 À tab2.taille - 1 FAIRE
+            SI tab1[i] = tab2[j] ALORS
+                present := VRAI
+                SORTIR_BOUCLE
+            FIN_SI
+        FIN_POUR
+        SI NON present ALORS
+            somme := somme + tab1[i]
+        FIN_SI
+    FIN_POUR
+
+    POUR i DE 0 À tab2.taille - 1 FAIRE
+        present := FAUX
+        POUR j DE 0 À tab1.taille - 1 FAIRE
+            SI tab2[i] = tab1[j] ALORS
+                present := VRAI
+                SORTIR_BOUCLE
+            FIN_SI
+        FIN_POUR
+        SI NON present ALORS
+            somme := somme + tab2[i]
+        FIN_SI
+    FIN_POUR
+
+    Afficher "Somme des éléments distincts : ", somme
+Fin
+
+
+
+Procédure dot_product(v1 : TABLEAU_DE RÉEL[], v2 : TABLEAU_DE RÉEL[], taille : ENTIER, PAR_RÉFÉRENCE ps : RÉEL)
+Début
+    ps := 0
+    POUR i DE 0 À taille - 1 FAIRE
+        ps := ps + (v1[i] * v2[i])
+    FIN_POUR
+Fin
+
+Algorithme VecteursOrthogonaux
+Début
+    n : ENTIER
+    taille : ENTIER
+    
+    Afficher "Entrez la dimension des vecteurs : "
+    Lire taille
+    Afficher "Entrez le nombre de couples de vecteurs : "
+    Lire n
+    
+    POUR k DE 1 À n FAIRE
+        v1 : TABLEAU_DE RÉEL[taille]
+        v2 : TABLEAU_DE RÉEL[taille]
+        
+        Afficher "Couple ", k, " :"
+        Afficher "Premier vecteur :"
+        POUR i DE 0 À taille - 1 FAIRE
+            Afficher "v1[", i, "] = "
+            Lire v1[i]
+        FIN_POUR
+        
+        Afficher "Deuxième vecteur :"
+        POUR i DE 0 À taille - 1 FAIRE
+            Afficher "v2[", i, "] = "
+            Lire v2[i]
+        FIN_POUR
+        
+        produit_scalaire : RÉEL
+        dot_product(v1, v2, taille, produit_scalaire)
+        
+        SI produit_scalaire = 0 ALORS
+            Afficher "Les vecteurs sont orthogonaux"
+        SINON
+            Afficher "Les vecteurs ne sont pas orthogonaux. Produit scalaire = ", produit_scalaire
+        FIN_SI
+    FIN_POUR
+Fin
+
+
+
+Fonction dot_product(v1 : TABLEAU_DE RÉEL[], v2 : TABLEAU_DE RÉEL[], taille : ENTIER) : RÉEL
+Début
+    ps : RÉEL := 0
+    POUR i DE 0 À taille - 1 FAIRE
+        ps := ps + (v1[i] * v2[i])
+    FIN_POUR
+    RETOURNER ps
+Fin
+
+Algorithme VecteursOrthogonaux_Fonction
+Début
+    n : ENTIER
+    taille : ENTIER
+    
+    Afficher "Entrez la dimension des vecteurs : "
+    Lire taille
+    Afficher "Entrez le nombre de couples de vecteurs : "
+    Lire n
+    
+    POUR k DE 1 À n FAIRE
+        v1 : TABLEAU_DE RÉEL[taille]
+        v2 : TABLEAU_DE RÉEL[taille]
+        
+        Afficher "Couple ", k, " :"
+        Afficher "Premier vecteur :"
+        POUR i DE 0 À taille - 1 FAIRE
+            Afficher "v1[", i, "] = "
+            Lire v1[i]
+        FIN_POUR
+        
+        Afficher "Deuxième vecteur :"
+        POUR i DE 0 À taille - 1 FAIRE
+            Afficher "v2[", i, "] = "
+            Lire v2[i]
+        FIN_POUR
+        
+        produit_scalaire := dot_product(v1, v2, taille)
+        
+        SI produit_scalaire = 0 ALORS
+            Afficher "Les vecteurs sont orthogonaux"
+        SINON
+            Afficher "Les vecteurs ne sont pas orthogonaux. Produit scalaire = ", produit_scalaire
+        FIN_SI
+    FIN_POUR
+Fin
